@@ -22,6 +22,7 @@ import "../src/Pages/Home/AboutUs/AboutUs.scss"; // Critical: Contains LCP eleme
 
 // Third-party CSS that's used across multiple pages
 import "react-toastify/dist/ReactToastify.css";
+import "leaflet/dist/leaflet.css"; // map on /track
 
 // Home page CSS (loaded immediately since it's the main page)
 import "../src/Pages/Home/home.css";
