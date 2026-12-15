@@ -332,6 +332,20 @@ function MonthlySub() {
 
   const breadcrumbs = getBreadcrumbs();
 
+  // Message shown when Stripe sends the customer back after the deposit step.
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (router.query.deposit === "success") {
+      toast.success(
+        "Deposit received. Your appointment is confirmed. See you soon!",
+      );
+    } else if (router.query.deposit === "cancelled") {
+      toast.warn(
+        "Deposit not completed. Use the payment link in your confirmation email within the hour to keep your time slot.",
+      );
+    }
+  }, [router.isReady, router.query.deposit]);
+
   useEffect(() => {
     async function fetchEvents() {
       try {
@@ -636,6 +650,9 @@ function MonthlySub() {
         message: message || "",
         description: `Sales Rep: Omar Aly \n\nC.O.M.M:  \n\n APD:  \n\n ${name} ${phone},\n\n ${selectedCar?.name},\n\n ${exteriorPackageLabel} \n\n ${interiorPackageLabel} \n\n ${allPlusServicesLabel}\n\n Service: ${selectedService}\n\n ${priceRange.min}-${priceRange.max},\n\nAddress: ${address}, ${zip}\n\n`,
         location: `${address}, ${zip}`,
+        zipcode: zip,
+        // Low end of the quoted price; the API derives the deposit from it.
+        quoteMin: priceRange.min,
       };
 
       const response = await fetch("/api/events", {
@@ -647,11 +664,18 @@ function MonthlySub() {
       });
 
       if (response.ok) {
-        toast.success("Appointment booked successfully!");
         trackBookingStep(
           "booking_completed",
           `${interiorPackageName} ${exteriorPackageName}`,
         );
+        const data = await response.json().catch(() => ({}));
+        if (data.checkoutUrl) {
+          // Deposit required: hand off to Stripe's hosted checkout.
+          toast.info("Redirecting to secure deposit payment...");
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+        toast.success("Appointment booked successfully!");
         setTimeout(() => {
           router.push("/");
         }, 2000);
@@ -2284,6 +2308,17 @@ function MonthlySub() {
                   >
                     * All fields are required. Please ensure your contact
                     information is accurate for appointment confirmation.
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "12px",
+                      color: "rgba(255, 255, 255, 0.7)",
+                      marginTop: "8px",
+                    }}
+                  >
+                    * A deposit is collected after you submit to hold your
+                    time slot. It is credited toward your final bill and is
+                    non-refundable.
                   </p>
                 </div>
               </div>
