@@ -21,6 +21,17 @@ const nextConfig = {
   //   return [];
   // },
 
+  // A client's job summary link (texted when their job is completed) is on
+  // this domain and is served by the API behind it.
+  async rewrites() {
+    return [
+      {
+        source: '/summary/:token',
+        destination: `${process.env.SUMMARY_API_URL || 'https://applyingpressure-api-production.up.railway.app'}/field/summary/:token`,
+      },
+    ];
+  },
+
   // Headers for security and performance
   async headers() {
     return [
