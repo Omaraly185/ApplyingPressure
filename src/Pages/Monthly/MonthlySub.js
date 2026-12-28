@@ -246,6 +246,7 @@ function MonthlySub() {
 
   const currentPlusServices =
     plusServicesByPackage[selectedPackage?.name] || [];
+  const CLOSING_HOUR = 18; // appointments must end by 6 PM
   const timeSlots = [
     "9:00 AM",
     "10:00 AM",
@@ -867,6 +868,20 @@ function MonthlySub() {
     }
 
     endTime.setHours(endTime.getHours() + Math.ceil(durationHours));
+
+    // Appointments must finish by closing time (6 PM). A job too long to
+    // finish by then from any slot can only be booked at the first slot.
+    const closingTime = new Date(dateTime);
+    closingTime.setHours(CLOSING_HOUR, 0, 0, 0);
+    if (endTime > closingTime) {
+      const firstSlotStart = parseTimeToDateTime(date, timeSlots[0]);
+      const fitsInDay =
+        firstSlotStart &&
+        firstSlotStart.getHours() + Math.ceil(durationHours) <= CLOSING_HOUR;
+      if (fitsInDay || time !== timeSlots[0]) {
+        return false;
+      }
+    }
 
     const isAvailable = !events.some((evt) => {
       try {
