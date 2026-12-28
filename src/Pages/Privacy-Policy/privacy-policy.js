@@ -215,7 +215,7 @@ const PrivacyPolicy = () => {
             https://www.apdetailers.com/
           </a>
         </li>
-        <li>Phone: +19295285191</li>
+        <li>Phone: +19295566557</li>
       </ul>
       </div>
     </>

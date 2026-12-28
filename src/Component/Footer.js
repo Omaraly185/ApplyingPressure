@@ -5,8 +5,8 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <a href="tel:+19295285191" className="footer-link phone-link">
-          (929) 528-5191
+        <a href="tel:+19295566557" className="footer-link phone-link">
+          (929) 556-6557
         </a>
         <span className="divider">-</span>
         <Link href="/privacy-policy" className="footer-link">

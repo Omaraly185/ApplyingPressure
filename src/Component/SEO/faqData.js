@@ -40,7 +40,7 @@ export const mobileDetailingFAQs = [
   {
     question: "How do I book a mobile detailing appointment?",
     answer:
-      "You can easily book online through our website or call us directly at (929) 528-5191. We offer flexible scheduling to work around your busy schedule.",
+      "You can easily book online through our website or call us directly at (929) 556-6557. We offer flexible scheduling to work around your busy schedule.",
   },
 ];
 

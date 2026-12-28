@@ -88,8 +88,8 @@ function CeramicCoating() {
                 >
                   Get a Quote
                 </button>
-                <a href="tel:+19295285191" className="custom-button get-quote">
-                  Call (929) 528-5191
+                <a href="tel:+19295566557" className="custom-button get-quote">
+                  Call (929) 556-6557
                 </a>
               </div>
             </div>

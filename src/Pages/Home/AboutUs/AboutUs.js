@@ -41,8 +41,8 @@ function AboutUs() {
                 looking its best. So when you’re typing “mobile detailing near
                 me,” know that we’re ready to bring a showroom shine straight to
                 your driveway. Call us today at{" "}
-                <a href="tel:+19295285191" className="PhonenumberLink">
-                  (929) 528-5191
+                <a href="tel:+19295566557" className="PhonenumberLink">
+                  (929) 556-6557
                 </a>
               </p>
             </div>

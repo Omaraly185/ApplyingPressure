@@ -184,6 +184,6 @@
 
 ## 📞 Contact Information for SEO
 - Business: Applying Pressure Mobile Detailing
-- Phone: (929) 528-5191
+- Phone: (929) 556-6557
 - Website: https://www.apdetailers.com/
 - Service Areas: NYC, Long Island, New Jersey

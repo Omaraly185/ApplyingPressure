@@ -123,7 +123,7 @@ export const localSEOOptimization = {
   // NAP (Name, Address, Phone) consistency
   businessInfo: {
     name: "Applying Pressure Mobile Detailing",
-    phone: "+1-929-528-5191",
+    phone: "+1-929-556-6557",
     email: "applyingpressureaq@gmail.com",
     serviceAreas: [
       "New York City, NY",
@@ -139,7 +139,7 @@ export const localSEOOptimization = {
     "@context": "https://schema.org",
     "@type": "AutoWash",
     name: "Applying Pressure Mobile Detailing",
-    telephone: "+1-929-528-5191",
+    telephone: "+1-929-556-6557",
     email: "applyingpressureaq@gmail.com",
     url: "https://www.apdetailers.com/",
     address: {

@@ -11,7 +11,7 @@ export const localBusinessSchema = {
   url: "https://www.apdetailers.com/",
   logo: "https://www.apdetailers.com/APLogo.png",
   image: "https://www.apdetailers.com/APLogo.png",
-  telephone: "+1-929-528-5191",
+  telephone: "+1-929-556-6557",
   email: "applyingpressureaq@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -112,7 +112,7 @@ export const ceramicCoatingSchema = {
     "@type": "AutoWash",
     name: "Applying Pressure Mobile Detailing",
     url: "https://www.apdetailers.com/",
-    telephone: "+1-929-528-5191",
+    telephone: "+1-929-556-6557",
     address: {
       "@type": "PostalAddress",
       streetAddress: "20-65 Shore Blvd",
@@ -273,7 +273,7 @@ export const enhancedLocalBusinessSchema = {
     height: "300",
   },
   image: "https://www.apdetailers.com/APLogo.png",
-  telephone: "+1-929-528-5191",
+  telephone: "+1-929-556-6557",
   email: "applyingpressureaq@gmail.com",
   address: {
     "@type": "PostalAddress",
