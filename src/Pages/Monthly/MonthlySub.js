@@ -949,8 +949,8 @@ function MonthlySub() {
               })}
             </ul>
           </nav>
-          {/* Mobile back button */}
-          <div className="navigation-buttons small-screen-only">
+          {/* Back button (all screen sizes) */}
+          <div className="navigation-buttons">
             {activeStep > 0 && (
               <button
                 className="back-button"

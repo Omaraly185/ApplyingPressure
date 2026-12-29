@@ -1549,6 +1549,37 @@ $card-max-height: 400px;
   display: none; /* Hidden by default */
 }
 
+/* Back button row: shown on every screen size */
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  clear: both; /* sit below the floated breadcrumb items */
+  padding: 10px 40px;
+}
+
+.back-button,
+.next-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.back-button {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.back-button:hover {
+  background-color: #dcdcdc;
+}
+
+.back-button:disabled {
+  background-color: #ddd;
+  cursor: not-allowed;
+}
+
 @media (max-width: 1000px) {
   .large-screen-only {
     display: none; /* Hide breadcrumbs on smaller screens */
@@ -1560,23 +1591,8 @@ $card-max-height: 400px;
     padding: 10px;
   }
 
-  .back-button,
-  .next-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-  }
-
-  .back-button {
-    background-color: #f0f0f0;
-    color: #333;
-  }
-
-  .back-button:disabled {
-    background-color: #ddd;
-    cursor: not-allowed;
+  .navigation-buttons {
+    padding: 10px;
   }
 
   .next-button {
